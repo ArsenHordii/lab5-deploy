@@ -1,0 +1,30 @@
+# Render Blueprint — опис інфраструктури як коду (Infrastructure as Code).
+# Render створює вебсервіс за цим файлом: New → Blueprint → вибрати репозиторій.
+services:
+  - type: web
+    name: study-tracker-lab5
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # деплой лише після успішних перевірок GitHub Actions (CI)
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URL # рядок підключення MongoDB Atlas — вводиться вручну в панелі Render, у репозиторій не потрапляє
+        sync: false
+      - key: SESSION_SECRET # Render сам згенерує випадкове значення
+        generateValue: true
+      - key: SESSION_TTL_HOURS
+        value: "2"
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: SLOW_REQUEST_MS
+        value: "800"
+      - key: LOG_FORMAT
+        value: json
