@@ -62,7 +62,8 @@ export function metricsMiddleware(req, res, next) {
   res.on('finish', () => {
     const ms = elapsed()
     // шаблон маршруту (/api/tasks/:id), а не конкретна адреса — щоб не плодити тисячі ключів
-    const route = req.route ? req.baseUrl + req.route.path : req.originalUrl.startsWith('/api') ? '(не знайдено)' : '(статика)'
+    let route = req.route ? req.baseUrl + req.route.path : req.originalUrl.startsWith('/api') ? '(не знайдено)' : '(статика)'
+    if (route === '/{*path}') route = '/ (сторінка застосунку)'
     record({ method: req.method, route, status: res.statusCode, ms })
     res.locals.durationMs = ms
   })
