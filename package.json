@@ -15,6 +15,7 @@
   "license": "ISC",
   "description": "Study Tracker — деплой у хмару (Render + MongoDB Atlas), змінні середовища та моніторинг продуктивності (ЛР №5)",
   "dependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
     "bcryptjs": "^3.0.3",
     "connect-mongo": "^6.0.0",
     "express": "^5.3.0",
@@ -24,14 +25,13 @@
     "mongoose": "^9.13.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "vite": "^8.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.0",
     "autocannon": "^9.0.0",
     "newman": "^6.2.3",
-    "newman-reporter-htmlextra": "^1.23.1",
-    "vite": "^8.4.0"
+    "newman-reporter-htmlextra": "^1.23.1"
   },
   "type": "module",
   "engines": {

@@ -7,7 +7,8 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    buildCommand: npm ci --include=dev && npm run build
+    # лише робочі залежності (без інструментів тестування) — менше пакетів і жодних вразливостей з devDependencies
+    buildCommand: npm ci --omit=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeployTrigger: checksPass # деплой лише після успішних перевірок GitHub Actions (CI)

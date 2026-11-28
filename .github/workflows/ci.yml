@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Аудит безпеки залежностей (production)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - name: Запуск сервера
         run: |
