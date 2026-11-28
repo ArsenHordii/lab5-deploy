@@ -9,13 +9,13 @@ const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-    PORT: z.coerce.number().int().min(1).max(65535).default(3005),
+    PORT: z.coerce.number({ error: 'має бути числом' }).int().min(1, 'від 1 до 65535').max(65535, 'від 1 до 65535').default(3005),
     MONGO_URL: z
       .string()
       .regex(/^mongodb(\+srv)?:\/\/.+/, 'має починатися з mongodb:// або mongodb+srv://')
       .optional(),
     SESSION_SECRET: z.string().min(32, 'щонайменше 32 символи').optional(),
-    SESSION_TTL_HOURS: z.coerce.number().positive().max(168).default(2),
+    SESSION_TTL_HOURS: z.coerce.number({ error: 'має бути числом' }).positive().max(168, 'не більше 168 годин').default(2),
     BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
     SLOW_REQUEST_MS: z.coerce.number().int().positive().default(800),
     LOG_FORMAT: z.enum(['pretty', 'json']).optional(),
